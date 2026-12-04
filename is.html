@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Estudio Completa - Ingeniería de Software</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .chevron-icon { transition: transform 0.25s ease; }
+        .accordion-open > .accordion-header .chevron-icon { transform: rotate(180deg); }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.4); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(156, 163, 175, 0.7); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen">
+
+    <!-- BARRA DE HERRAMIENTAS SUPERIOR FIJA -->
+    <header class="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="p-2 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 text-white shadow-md">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-bold tracking-tight bg-gradient-to-r from-indigo-600 to-cyan-600 dark:from-indigo-400 dark:to-cyan-400 bg-clip-text text-transparent">
+                            Ingeniería de Software
+                        </h1>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Material Completo de Estudio &amp; Evaluaciones</p>
+                    </div>
+                </div>
+
+                <button id="themeToggleMobile" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition" aria-label="Cambiar tema">
+                    <svg class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    <svg class="w-5 h-5 block dark:hidden text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="relative flex-1 min-w-[200px] md:w-64">
+                    <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Buscar (ej: BCNF, IMS, 4+1, GTM)..." 
+                        class="w-full pl-9 pr-8 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/70 dark:bg-slate-800/80 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-slate-100 placeholder-slate-400 transition">
+                    <button id="clearSearch" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+
+                <button id="expandAllBtn" class="px-3 py-2 text-xs sm:text-sm font-medium rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/60 border border-indigo-200 dark:border-indigo-800 transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+                    <span>Expandir todo</span>
+                </button>
+
+                <button id="collapseAllBtn" class="px-3 py-2 text-xs sm:text-sm font-medium rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25"/></svg>
+                    <span>Contraer todo</span>
+                </button>
+
+                <button id="themeToggleDesktop" class="hidden md:flex p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition" aria-label="Cambiar tema">
+                    <svg class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    <svg class="w-5 h-5 block dark:hidden text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="max-w-5xl mx-auto px-4 py-8 space-y-6">
+
+        <!-- Tarjetas de Resumen -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900/50 shadow-sm flex items-center gap-3">
+                <div class="p-2 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                </div>
+                <div>
+                    <div class="text-lg font-bold text-slate-800 dark:text-white">6+1 Patrones</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400">Preguntas Trampa</div>
+                </div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-900/50 shadow-sm flex items-center gap-3">
+                <div class="p-2 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                </div>
+                <div>
+                    <div class="text-lg font-bold text-slate-800 dark:text-white">ERS / ESRE</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400">Análisis IEEE 830</div>
+                </div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900/50 shadow-sm flex items-center gap-3">
+                <div class="p-2 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                </div>
+                <div>
+                    <div class="text-lg font-bold text-slate-800 dark:text-white">17 Bloques</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400">Consignas y Respuestas</div>
+                </div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-cyan-200 dark:border-cyan-900/50 shadow-sm flex items-center gap-3">
+                <div class="p-2 rounded-xl bg-cyan-100 dark:bg-cyan-900/40 text-cyan-600 dark:text-cyan-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                </div>
+                <div>
+                    <div class="text-lg font-bold text-slate-800 dark:text-white">Prácticos</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400">RMMM, TDA &amp; Caja Negra</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="noResultsMsg" class="hidden p-8 text-center rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500 dark:text-slate-400 font-medium">No se encontraron bloques que coincidan con tu búsqueda.</p>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- MÓDULO 1: MANUAL DE SUPERVIVENCIA — ESTRATEGIA DEL PROFESOR           -->
+        <!-- ===================================================================== -->
+        <section class="module-card rounded-2xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900/60 shadow-sm overflow-hidden">
+            <button class="accordion-header w-full px-5 py-4 flex items-center justify-between text-left bg-gradient-to-r from-amber-50 to-orange-50/50 dark:from-amber-950/40 dark:to-slate-900 hover:from-amber-100/70 transition">
+                <div class="flex items-center gap-3">
+                    <span class="p-2 rounded-xl bg-amber-500 text-white shadow-sm">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </span>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Módulo 1</span>
+                        <h2 class="text-lg font-bold text-slate-900 dark:text-white">Manual de Supervivencia y Estrategia del Profesor (Alejandro Miños)</h2>
+                    </div>
+                </div>
+                <svg class="chevron-icon w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+
+            <div class="accordion-content hidden p-5 space-y-3 border-t border-amber-100 dark:border-amber-900/40">
+                
+                <!-- Patrón 1 -->
+                <div class="searchable-item rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-2.5 flex-wrap">
+                            <span class="px-2 py-0.5 text-xs font-semibold rounded-md bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300">Patrón 1</span>
+                            <span class="font-semibold text-sm sm:text-base">El Patrón "Cascada Acumulativa" ("La anterior con el agregado de...")</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-2.5 bg-white dark:bg-slate-900">
+                        <p><strong>Cómo funciona:</strong> La opción A da una respuesta parcial. La opción B dice <em>"La primera con el agregado de X"</em>. La opción C dice <em>"La anterior con el agregado de Y"</em>.</p>
+                        <p><strong>La trampa:</strong> El estudiante se marea intentando seguir la cadena o asume que la opción más larga o la última siempre es la correcta por intuición.</p>
+                        <p class="text-rose-600 dark:text-rose-400"><strong>Riesgo:</strong> Aun sabiendo del tema te puede ir mal si distraes un poco la vista.</p>
+                        <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/50 space-y-1.5">
+                            <strong class="text-emerald-700 dark:text-emerald-400">Cómo encararlo (4 pasos):</strong>
+                            <ol class="list-decimal pl-5 space-y-1 text-slate-700 dark:text-slate-300">
+                                <li>Descompone la cadena eslabón por eslabón.</li>
+                                <li>Pregúntate cuál es el alcance teórico completo que exige la materia para ese tema.</li>
+                                <li><strong>Ejemplo real de clase (Testing):</strong> ¿Qué se testea? ¿Solo los RF? No. ¿Los RF + RNF de hardware? Tampoco alcanza. En la cátedra la premisa es <em>"se testea todo lo que se pueda testear"</em>, lo que incluye <strong>RF + RNF + Decisiones de Diseño (arquitectura y clases)</strong>. Por lo tanto, la opción que acumula los tres eslabones es la correcta.</li>
+                                <li><strong>Regla:</strong> No la marques solo porque sea la más larga; verifica que cada nuevo agregado sea teóricamente válido y necesario según lo que está en CREA.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Patrón 2 -->
+                <div class="searchable-item rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-2.5 flex-wrap">
+                            <span class="px-2 py-0.5 text-xs font-semibold rounded-md bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300">Patrón 2</span>
+                            <span class="font-semibold text-sm sm:text-base">El Patrón "Ninguna de las anteriores es correcta" (La súper trampa favorita)</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-2.5 bg-white dark:bg-slate-900">
+                        <p><strong>Cómo funciona:</strong> Las primeras 3 opciones están redactadas de forma muy convincente, pero cada una contiene una <strong>"palabra veneno"</strong> o una pequeña falsedad teórica. La respuesta real de la pauta termina siendo la Opción 4: <em>Ninguna de las anteriores</em>.</p>
+                        <p class="text-rose-600 dark:text-rose-400"><strong>Riesgo:</strong> Por una pequeña sutileza perdés los puntos y te comés los puntos en contra.</p>
+                        <div class="space-y-1.5">
+                            <strong>Ejemplos reales detectados:</strong>
+                            <ul class="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-300">
+                                <li><em>¿En las metodologías ágiles se hace énfasis en reducir la documentación?</em> &rarr; <strong class="text-rose-500">Falso.</strong> El énfasis es entregar software funcionando y responder al cambio. Reducir documentación es una consecuencia, no el objetivo.</li>
+                                <li><em>¿Si hay fecha de fin preestablecida se determina usar Cascada?</em> &rarr; <strong class="text-rose-500">Falso.</strong> Lo que determina Cascada es la estabilidad e inmutabilidad de los requerimientos, no el plazo.</li>
+                                <li><em>¿En caso de necesidad el diagrama de despliegue se discute con el cliente?</em> &rarr; <strong class="text-rose-500">Falso.</strong> El diagrama de despliegue es un artefacto técnico interno para ingenieros de red/sistemas; con el cliente se discuten los escenarios (casos de uso).</li>
+                            </ul>
+                        </div>
+                        <p class="text-emerald-700 dark:text-emerald-400 font-medium"><strong>Cómo encararlo:</strong> Si encontrás un error conceptual sutil pero irrefutable en las opciones A, B y C, no tengas miedo de marcar "Ninguna de las anteriores". Es una opción correcta muy frecuente.</p>
+                    </div>
+                </div>
+
+                <!-- Patrón 3 -->
+                <div class="searchable-item rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-2.5 flex-wrap">
+                            <span class="px-2 py-0.5 text-xs font-semibold rounded-md bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300">Patrón 3</span>
+                            <span class="font-semibold text-sm sm:text-base">La Trampa del HECHO (Certeza 100%) vs. RIESGO (Incertidumbre &lt; 100%)</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-2 bg-white dark:bg-slate-900">
+                        <p><strong>Cómo funciona:</strong> La letra presenta un enunciado futuro: <em>"Entre marzo y mayo surgirán nuevos requerimientos de producto..."</em> y pregunta si es un riesgo.</p>
+                        <p><strong>La trampa:</strong> Como habla del futuro y de requerimientos nuevos, te podés comer que "sí es un riesgo", pero no lo es porque la letra lo dice con certeza; para que haya riesgo tiene que haber incertidumbre.</p>
+                        <ul class="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-300">
+                            <li><strong>Miras el verbo:</strong> Si está en futuro indicativo afirmativo (<em>"surgirán"</em>, <em>"ocurrirá"</em>), la probabilidad es del <strong>100% (Certeza / Hecho)</strong>.</li>
+                            <li><strong>Regla:</strong> Un riesgo requiere obligatoriamente incertidumbre (<code>0 &lt; P &lt; 100%</code>). Si ya es seguro que va a ocurrir, NO es un riesgo, es un <strong>HECHO</strong>.</li>
+                            <li><strong>Consecuencia en la respuesta:</strong> No se elabora un plan de contingencia; se contempla e integra en la planificación inicial desde el día 1 (ajustando el ciclo de vida y las 4 P).</li>
+                            <li>Solo sería riesgo si la letra dijera: <em>"Existe la posibilidad de que entre marzo y mayo surjan..."</em>.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Patrón 4 -->
+                <div class="searchable-item rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-2.5 flex-wrap">
+                            <span class="px-2 py-0.5 text-xs font-semibold rounded-md bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300">Patrón 4</span>
+                            <span class="font-semibold text-sm sm:text-base">El Patrón de los Términos Absolutos ("Asegura", "Garantiza", "Determina", "Obliga")</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-2 bg-white dark:bg-slate-900">
+                        <p><strong>Cómo funciona:</strong> Enunciados como <em>"Elegir un ciclo de vida adecuado asegura que no se dé el dilema de la calidad"</em>.</p>
+                        <p><strong>La trampa:</strong> Como elegir bien el ciclo de vida es deseable, la opción suena correcta, pero no asegura que no se dé el dilema de calidad porque este depende también de otras cosas.</p>
+                        <p class="text-rose-600 dark:text-rose-400 font-medium"><strong>Cómo encararlo:</strong> En Ingeniería de Software no existen soluciones mágicas ni garantías del 100%. Un buen ciclo de vida mitiga riesgos, pero no asegura la eliminación del dilema de la calidad (pueden fallar las estimaciones, la comunicación o el personal). Cualquier opción que use "asegura" o "garantiza" es casi con certeza FALSA.</p>
+                    </div>
+                </div>
+
+                <!-- Patrón 5 + SVG Modelo 4+1 -->
+                <div class="searchable-item rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-2.5 flex-wrap">
+                            <span class="px-2 py-0.5 text-xs font-semibold rounded-md bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300">Patrón 5</span>
+                            <span class="font-semibold text-sm sm:text-base">Mezcla de Audiencias en Artefactos UML (Modelo 4+1 de Kruchten)</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-4 bg-white dark:bg-slate-900">
+                        <p><strong>Cómo funciona:</strong> Te pregunta qué diagrama se puede usar para negociar, mostrar o discutir con el cliente. <strong>La trampa:</strong> Decir que se le muestra el Diagrama de Despliegue, Paquetes o Componentes porque <em>"tienen dibujos bonitos o cajas intuitivas para el cliente"</em>.</p>
+                        
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 overflow-x-auto">
+                            <svg viewBox="0 0 680 260" class="w-full max-w-2xl mx-auto h-auto text-slate-800 dark:text-slate-100">
+                                <rect x="20" y="20" width="190" height="75" rx="10" class="fill-indigo-100 dark:fill-indigo-950 stroke-indigo-500" stroke-width="2"/>
+                                <text x="115" y="45" text-anchor="middle" class="fill-indigo-700 dark:fill-indigo-300 font-bold text-xs">VISTA LÓGICA</text>
+                                <text x="115" y="63" text-anchor="middle" class="fill-slate-600 dark:fill-slate-300 text-[11px]">Clases / Paquetes</text>
+                                <text x="115" y="80" text-anchor="middle" class="fill-indigo-600 dark:fill-indigo-400 font-semibold text-[10px]">Diseñadores / Programadores</text>
+
+                                <rect x="470" y="20" width="190" height="75" rx="10" class="fill-indigo-100 dark:fill-indigo-950 stroke-indigo-500" stroke-width="2"/>
+                                <text x="565" y="45" text-anchor="middle" class="fill-indigo-700 dark:fill-indigo-300 font-bold text-xs">VISTA DE DESARROLLO</text>
+                                <text x="565" y="63" text-anchor="middle" class="fill-slate-600 dark:fill-slate-300 text-[11px]">Componentes</text>
+                                <text x="565" y="80" text-anchor="middle" class="fill-indigo-600 dark:fill-indigo-400 font-semibold text-[10px]">Diseñadores / Programadores</text>
+
+                                <rect x="20" y="165" width="190" height="75" rx="10" class="fill-cyan-100 dark:fill-cyan-950 stroke-cyan-500" stroke-width="2"/>
+                                <text x="115" y="190" text-anchor="middle" class="fill-cyan-700 dark:fill-cyan-300 font-bold text-xs">VISTA DE PROCESOS</text>
+                                <text x="115" y="208" text-anchor="middle" class="fill-slate-600 dark:fill-slate-300 text-[11px]">Actividades / Secuencia</text>
+                                <text x="115" y="225" text-anchor="middle" class="fill-cyan-600 dark:fill-cyan-400 font-semibold text-[10px]">Diseñadores / Programadores</text>
+
+                                <rect x="470" y="165" width="190" height="75" rx="10" class="fill-rose-100 dark:fill-rose-950 stroke-rose-500" stroke-width="2"/>
+                                <text x="565" y="190" text-anchor="middle" class="fill-rose-700 dark:fill-rose-300 font-bold text-xs">VISTA FÍSICA</text>
+                                <text x="565" y="208" text-anchor="middle" class="fill-slate-600 dark:fill-slate-300 text-[11px]">Diagrama de Despliegue</text>
+                                <text x="565" y="225" text-anchor="middle" class="fill-rose-600 dark:fill-rose-400 font-semibold text-[10px]">Ing. de Red / Infraestructura</text>
+
+                                <rect x="245" y="85" width="190" height="90" rx="12" class="fill-emerald-100 dark:fill-emerald-950 stroke-emerald-500" stroke-width="2.5"/>
+                                <text x="340" y="112" text-anchor="middle" class="fill-emerald-800 dark:fill-emerald-300 font-bold text-xs">ESCENARIOS (+1)</text>
+                                <text x="340" y="130" text-anchor="middle" class="fill-slate-700 dark:fill-slate-200 text-[11px]">Casos de Uso / Prototipos</text>
+                                <text x="340" y="152" text-anchor="middle" class="fill-emerald-700 dark:fill-emerald-400 font-bold text-[10px]">★ CLIENTE / USUARIO FINAL ★</text>
+
+                                <line x1="210" y1="57" x2="245" y2="110" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="1.5" stroke-dasharray="4"/>
+                                <line x1="470" y1="57" x2="435" y2="110" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="1.5" stroke-dasharray="4"/>
+                                <line x1="210" y1="202" x2="245" y2="150" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="1.5" stroke-dasharray="4"/>
+                                <line x1="470" y1="202" x2="435" y2="150" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="1.5" stroke-dasharray="4"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Patrón 6 -->
+                <div class="searchable-item rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-2.5 flex-wrap">
+                            <span class="px-2 py-0.5 text-xs font-semibold rounded-md bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300">Patrón 6</span>
+                            <span class="font-semibold text-sm sm:text-base">Trampa de Contar Requerimientos No Funcionales (RNF) en Puntos de Función</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-2 bg-white dark:bg-slate-900">
+                        <p><strong>Cómo funciona:</strong> Te dan una lista de 8 requerimientos para calcular Entradas (E), Salidas (SC) y Archivos de Interfaz (AIE), e introducen frases como: <em>"Se usará una BD normalizada en BCNF"</em> o <em>"El sistema seguirá un modelo cliente-servidor"</em>.</p>
+                        <p><strong>La trampa:</strong> Contar esas frases como transacciones o archivos.</p>
+                        <p class="text-emerald-700 dark:text-emerald-400 font-medium"><strong>Cómo encararlo:</strong> Filtra primero. Las restricciones técnicas o de arquitectura son Requerimientos No Funcionales (RNF). No son transacciones de datos y se descartan inmediatamente del conteo de Puntos de Función no ajustados.</p>
+                    </div>
+                </div>
+
+                <!-- Patrón Adicional (Conteo de Métodos) -->
+                <div class="searchable-item rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-2.5 flex-wrap">
+                            <span class="px-2 py-0.5 text-xs font-semibold rounded-md bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300">Patrón Extra</span>
+                            <span class="font-semibold text-sm sm:text-base">La Trampa del "Conteo de Métodos" en la Dificultad de Diseño</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-2 bg-white dark:bg-slate-900">
+                        <p><strong>Cómo funciona:</strong> Presentar el encapsulamiento como una limitación que invalida la métrica de dificultad de diseño.</p>
+                        <p class="text-emerald-700 dark:text-emerald-400 font-medium"><strong>La trampa:</strong> Aunque el encapsulamiento infla cuantitativamente la métrica a nivel de clase individual, no invalida el resultado global porque el arquitecto mantiene un criterio uniforme y los métodos se distribuyen homogéneamente.</p>
+                    </div>
+                </div>
+
+                <!-- Parte 2: Estrategia Práctica -->
+                <div class="searchable-item rounded-xl border border-cyan-200 dark:border-cyan-900/50 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-cyan-50/70 dark:bg-cyan-950/30 hover:bg-cyan-100/70 transition">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-2 py-0.5 text-xs font-semibold rounded-md bg-cyan-600 text-white">Parte 2</span>
+                            <span class="font-semibold text-sm sm:text-base text-cyan-900 dark:text-cyan-200">Estrategia para Resolver Ejercicios Prácticos de Desarrollo</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-cyan-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-3 bg-white dark:bg-slate-900">
+                        <div>
+                            <h4 class="font-bold text-cyan-700 dark:text-cyan-400">Paso 1: Selección y Justificación del Ciclo de Vida</h4>
+                            <p>Si los requerimientos aparecen de forma escalonada (ej. en Mayo/Junio) o hay ausencias intermitentes del cliente, el <strong>Modelo Incremental</strong> es casi siempre la respuesta correcta. Justificas siempre por 3 ejes:</p>
+                            <ol class="list-decimal pl-5 mt-1 space-y-1 text-slate-600 dark:text-slate-300">
+                                <li><strong>Evolución de Requerimientos:</strong> Permite iniciar con el núcleo maduro sin congelar el proyecto a la espera de reuniones futuras.</li>
+                                <li><strong>Disponibilidad de Stakeholders:</strong> Sincroniza la etapa de Análisis con los meses donde los actores SÍ están presentes.</li>
+                                <li><strong>Alineación Financiera / Entregas:</strong> Permite justificar cuotas de pago o entregas operativas tempranas (v1.0 a mitad de año).</li>
+                            </ol>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-cyan-700 dark:text-cyan-400">Paso 2: El Truco del Cronograma (Gestión de Ausencias del Cliente)</h4>
+                            <ul class="list-disc pl-5 mt-1 space-y-1 text-slate-600 dark:text-slate-300">
+                                <li><strong>Meses donde el cliente SÍ está disponible:</strong> Programas las actividades que exigen interacción humana cara a cara: Análisis de Requerimientos (Entrevistas) y Testing de Aceptación / Despliegue.</li>
+                                <li><strong>Meses donde el cliente NO está disponible (ej. Mayo o Setiembre):</strong> Aprovecharlos para actividades técnicas internas donde el equipo trabaja a puertas cerradas: Diseño Detallado y Codificación / Pruebas Unitarias (Implementación).</li>
+                                <li><strong>Si el cliente no está en la fase final de Testing (Nov-Dic):</strong> Explicar que el Testing de Caja Negra se resuelve mediante <em>Pruebas de Aceptación Remotas (Beta Testing)</em> o mediante un <em>Grupo de Prueba Independiente (GPI)</em> que simula ser el usuario.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MÓDULO 2: ANÁLISIS Y ESPECIFICACIÓN DE REQUERIMIENTOS (ERS / ESRE)    -->
+        <!-- ===================================================================== -->
+        <section class="module-card rounded-2xl bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-900/60 shadow-sm overflow-hidden">
+            <button class="accordion-header w-full px-5 py-4 flex items-center justify-between text-left bg-gradient-to-r from-indigo-50 to-blue-50/50 dark:from-indigo-950/40 dark:to-slate-900 hover:from-indigo-100/70 transition">
+                <div class="flex items-center gap-3">
+                    <span class="p-2 rounded-xl bg-indigo-600 text-white shadow-sm">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    </span>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Módulo 2</span>
+                        <h2 class="text-lg font-bold text-slate-900 dark:text-white">La Especificación de Requerimientos de Software (ERS / ESRE)</h2>
+                    </div>
+                </div>
+                <svg class="chevron-icon w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+
+            <div class="accordion-content hidden p-5 space-y-4 border-t border-indigo-100 dark:border-indigo-900/40 text-sm">
+                <div class="searchable-item p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+                    <h3 class="font-bold text-indigo-700 dark:text-indigo-400 mb-1">2.1 Definición y Propósito del ERS / ESRE</h3>
+                    <p>El Documento de Especificación de Requerimientos del Software (ERS o ESRE) es el artefacto formal que establece el acuerdo oficial entre el cliente/usuarios y el equipo de desarrollo. Define <strong>qué</strong> debe hacer el software sin prescribir <strong>cómo</strong> debe implementarse técnicamente.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="searchable-item p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+                        <h3 class="font-bold text-indigo-700 dark:text-indigo-400 mb-2">2.2 Clasificación de Requerimientos</h3>
+                        <ul class="space-y-1.5 text-slate-600 dark:text-slate-300">
+                            <li><strong>1. Requerimientos Funcionales (RF):</strong> Describen las funciones, servicios, procesos y transformaciones de datos que el sistema debe ejecutar en respuesta a entradas específicas (ej. <em>"El sistema permitirá dar de alta un empleado cargando su cédula, nombre y cargo"</em>).</li>
+                            <li><strong>2. Requerimientos No Funcionales (RNF):</strong> Establecen las restricciones de calidad, rendimiento, seguridad, confiabilidad, mantenibilidad y entorno operativo (ej. <em>"Las consultas deben responder en menos de 2 segundos"</em> o <em>"La BD debe estar normalizada en BCNF"</em>).</li>
+                            <li><strong>3. Restricciones del Dominio o de Negocio:</strong> Reglas del entorno o negocio que condicionan la solución (ej. <em>"Regla de saldo negativo: permitir viajar si el monto es menor a $100"</em>).</li>
+                        </ul>
+                    </div>
+
+                    <div class="searchable-item p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+                        <h3 class="font-bold text-indigo-700 dark:text-indigo-400 mb-2">2.3 Técnicas de Indagación y Recolección</h3>
+                        <ul class="space-y-1.5 text-slate-600 dark:text-slate-300">
+                            <li><strong>Entrevistas (Estructuradas / No Estructuradas):</strong> Diálogo directo con interesados para explorar necesidades.</li>
+                            <li><strong>Cuestionarios y Encuestas:</strong> Recolección cuantitativa de datos en universos amplios de usuarios (requiere la posterior tarea de <em>Tabulación de Información</em>).</li>
+                            <li><strong>Observación Directa (Etno-metodología):</strong> Presenciar el trabajo real de los usuarios en su entorno operativo.</li>
+                            <li><strong>Talleres de Trabajo Conjunto (JAD / Brainstorming):</strong> Reuniones intensivas entre usuarios y analistas para resolver conflictos y consensuar requerimientos.</li>
+                            <li><strong>Prototipado Temprano:</strong> Creación de maquetas de interfaz para validar requerimientos ambiguos.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="searchable-item p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+                        <h3 class="font-bold text-indigo-700 dark:text-indigo-400 mb-2">2.4 Estructura Estándar del ERS (IEEE 830 / Pressman)</h3>
+                        <ol class="list-decimal pl-5 space-y-1 text-slate-600 dark:text-slate-300">
+                            <li><strong>Introducción:</strong> Propósito, alcance, definiciones, acrónimos y referencias.</li>
+                            <li><strong>Descripción General:</strong> Perspectiva del producto, funciones principales, características de los usuarios, restricciones generales y suposiciones.</li>
+                            <li><strong>Requerimientos Específicos:</strong>
+                                <ul class="list-disc pl-4 mt-1">
+                                    <li>Requerimientos Funcionales detallados (Casos de Uso / Historias de Usuario).</li>
+                                    <li>Requerimientos de Interfaz Externa (usuario, hardware, software, comunicación/APIs).</li>
+                                    <li>Requerimientos No Funcionales (Rendimiento, Seguridad, Disponibilidad).</li>
+                                    <li>Modelos del Análisis (DFD, Diagramas de Clases del Dominio, Diagramas de Estado).</li>
+                                </ul>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="searchable-item p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+                        <h3 class="font-bold text-indigo-700 dark:text-indigo-400 mb-2">2.5 Validación y Verificación del ERS</h3>
+                        <ul class="space-y-1.5 text-slate-600 dark:text-slate-300">
+                            <li><strong>Completitud:</strong> No faltan funciones ni escenarios probables.</li>
+                            <li><strong>Consistencia:</strong> No existen requerimientos contradictorios entre sí.</li>
+                            <li><strong>Inambigüedad:</strong> Cada requerimiento tiene una única interpretación posible.</li>
+                            <li><strong>Verificabilidad (Testabilidad):</strong> Existe una forma objetiva de diseñar una prueba para comprobar si el requerimiento se cumple.</li>
+                            <li><strong>Factibilidad:</strong> El requerimiento es realizable dentro del presupuesto, tecnología y tiempo disponibles.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MÓDULO 3: BLOQUES DE EVALUACIÓN (1 AL 17 COMPLETOS)                   -->
+        <!-- ===================================================================== -->
+        <section class="module-card rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900/60 shadow-sm overflow-hidden">
+            <button class="accordion-header w-full px-5 py-4 flex items-center justify-between text-left bg-gradient-to-r from-emerald-50 to-teal-50/50 dark:from-emerald-950/40 dark:to-slate-900 hover:from-emerald-100/70 transition">
+                <div class="flex items-center gap-3">
+                    <span class="p-2 rounded-xl bg-emerald-600 text-white shadow-sm">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                    </span>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Módulo 3</span>
+                        <h2 class="text-lg font-bold text-slate-900 dark:text-white">Bloques de Evaluación (1 al 17 — Consignas y Resoluciones)</h2>
+                    </div>
+                </div>
+                <svg class="chevron-icon w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+
+            <div class="accordion-content hidden p-5 space-y-3 border-t border-emerald-100 dark:border-emerald-900/40">
+
+                <!-- Bloque 1 -->
+                <div class="searchable-item rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">Bloque 1</span>
+                            <span class="font-semibold text-sm">Modelo Arquitectónico 4+1 y Vistas del Diagrama UML</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-3 bg-white dark:bg-slate-900">
+                        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-800/80 border-l-4 border-slate-400">
+                            <strong>Consigna:</strong> "En relación al modelo 4+1 el profesor me dice que esta respuesta no es correcta: 'En caso de necesidad, los diagramas de despliegue se pueden discutir con el cliente.'"
+                        </div>
+                        <p><span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-500 text-white">Respuesta Oficial:</span> <strong>"Ninguna de las anteriores es correcta."</strong></p>
+                        <div class="space-y-1.5 text-slate-600 dark:text-slate-300">
+                            <p><strong>¿Por qué es una trampa?</strong> En el modelo 4+1 de Philippe Kruchten, la <em>Vista Física (Diagrama de Despliegue)</em> está destinada exclusivamente a ingenieros de sistemas, administradores de red e integradores de infraestructura. La vista para interactuar y validar con el cliente es la <em>Vista de Escenarios (Casos de Uso)</em>.</p>
+                            <p><strong>Análisis de las 4 opciones del parcial:</strong></p>
+                            <ol class="list-decimal pl-5 space-y-1">
+                                <li><em>"El diagrama de paquetes permite determinar el modelo arquitectónico."</em> &rarr; <strong class="text-rose-500">FALSA.</strong> Solo organiza lógicamente el código; no revela la semántica de comunicación (Cliente-Servidor, Capas, etc.).</li>
+                                <li><em>"El diagrama de componentes permite determinar el modelo arquitectónico."</em> &rarr; <strong class="text-rose-500">FALSA.</strong> Muestra módulos ejecutables ubicados en hardware, pero tampoco explicita los patrones de interacción lógica.</li>
+                                <li><em>"En caso de necesidad, los diagramas de despliegue se pueden discutir con el cliente."</em> &rarr; <strong class="text-rose-500">FALSA.</strong> Pertenecen a la infraestructura técnica interna.</li>
+                                <li><em>"Ninguna de las anteriores es correcta."</em> &rarr; <strong class="text-emerald-600 dark:text-emerald-400">VERDADERA (RESPUESTA OFICIAL).</strong></li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bloque 2 -->
+                <div class="searchable-item rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded bg-cyan-100 text-cyan-800 dark:bg-cyan-900/60 dark:text-cyan-300">Bloque 2</span>
+                            <span class="font-semibold text-sm">Ciclo de Vida - Ejercicio Práctico Sistema GTM (Transporte de Montevideo)</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-3 bg-white dark:bg-slate-900">
+                        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-800/80 border-l-4 border-cyan-500">
+                            <strong>Consigna:</strong> "Se quiere realizar un sistema como STM, para Montevideo, llamado GTM. GTM permite a los usuarios pagar el boleto de transporte colectivo y de taxis. El sistema permitirá acreditar saldo mediante el pago en oficinas de la IMM. Se permitirá usar la tarjeta sin saldo suficiente para viajes de menos de 100 pesos. Se espera permitir acreditar saldo a la tarjeta desde aplicaciones bancarias vía web y desde redes de cobranza, con topes semanales (los bancos desde los que se operará aún no están definidos, al igual que las redes de cobranza). Esta última opción depende del cobro de comisiones de parte de los bancos y las redes de cobranza; aspecto aún no resuelto, aunque se espera llegar a un acuerdo al respecto una vez se pueda concretar las primeras reuniones con estas entidades. Los representantes de la IMM están disponibles todo el año. Los representantes de los bancos y redes de cobranza NO están disponibles de enero a mayo y en octubre. Los representantes de las empresas de transporte NO están disponibles en enero, junio y julio. Para desarrollar el software son necesarios 12 meses, con 2 meses como mínimo para cada una de las cuatro etapas de desarrollo. Elija un ciclo de vida que modele el proceso de desarrollo de software y justifique el por qué de su elección y los elementos constitutivos del mismo como ser plazos generales y productos."
+                        </div>
+                        <p><span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-500 text-white">1. Selección y Justificación:</span> <strong>Modelo Incremental (en 2 Incrementos)</strong>.</p>
+                        <ul class="list-disc pl-5 text-slate-600 dark:text-slate-300 space-y-1">
+                            <li><strong>Incertidumbre y volatilidad en requerimientos:</strong> La recarga bancaria y comisiones están indefinidas al inicio; permite comenzar con el núcleo maduro sin congelar el proyecto.</li>
+                            <li><strong>Disponibilidad discontinua de Stakeholders:</strong> IMM (todo el año), Bancos/Redes (NO Ene-May ni Oct), Transporte (NO Ene, Jun, Jul). Sincroniza el análisis con las ventanas reales.</li>
+                            <li><strong>Entrega de productos operativos tempranos:</strong> Primera versión funcional (v1.0) a mitad de año en lugar de esperar 12 meses.</li>
+                        </ul>
+                        <p><strong>2. Elementos Constitutivos (Incrementos y Entregables):</strong></p>
+                        <ul class="list-disc pl-5 text-slate-600 dark:text-slate-300 space-y-1">
+                            <li><strong>Incremento 1 (Núcleo Operativo GTM - IMM y Transporte):</strong> Pago en colectivos y taxis, carga presencial IMM, regla de saldo negativo (&lt; $100). <em>Entregables:</em> ERS/ESRE Inc 1, Diseño Arquitectónico Base y Modelo de Datos, Ejecutable GTM v1.0, Plan e Informe de Pruebas con Acta de Aceptación IMM/Transporte.</li>
+                            <li><strong>Incremento 2 (Integración Externa - Bancos y Redes):</strong> Recargas web y redes de cobranza, topes semanales, gestión de comisiones. <em>Entregables:</em> Anexo ESRE (interfaces externas/comisiones), Diseño de APIs/Web Services y Seguridad, Ejecutable GTM v2.0, Informe de Pruebas End-to-End y Acta Final.</li>
+                        </ul>
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 overflow-x-auto">
+                            <svg viewBox="0 0 650 175" class="w-full min-w-[500px] h-auto">
+                                <text x="10" y="20" class="fill-slate-500 dark:fill-slate-400 text-[11px] font-bold">3. CRONOGRAMA GTM (12 MESES: ENERO A DICIEMBRE)</text>
+                                <g class="fill-slate-600 dark:fill-slate-300 text-[10px] font-semibold" text-anchor="middle">
+                                    <text x="115" y="40">Ene</text><text x="160" y="40">Feb</text><text x="205" y="40">Mar</text><text x="250" y="40">Abr</text>
+                                    <text x="295" y="40">May</text><text x="340" y="40">Jun</text><text x="385" y="40">Jul</text><text x="430" y="40">Ago</text>
+                                    <text x="475" y="40">Sep</text><text x="520" y="40">Oct</text><text x="565" y="40">Nov</text><text x="610" y="40">Dic</text>
+                                </g>
+                                <text x="10" y="72" class="fill-indigo-600 dark:fill-indigo-400 text-[11px] font-bold">Inc 1 (v1.0)</text>
+                                <rect x="95" y="58" width="40" height="20" rx="4" class="fill-slate-300 dark:fill-slate-600"/><text x="115" y="72" text-anchor="middle" class="fill-slate-800 dark:fill-white text-[9px]">PreA</text>
+                                <rect x="138" y="58" width="88" height="20" rx="4" class="fill-indigo-500"/><text x="182" y="72" text-anchor="middle" class="fill-white text-[9px] font-semibold">Análisis (2m)</text>
+                                <rect x="229" y="58" width="42" height="20" rx="4" class="fill-cyan-500"/><text x="250" y="72" text-anchor="middle" class="fill-white text-[9px] font-semibold">Dis (1m)</text>
+                                <rect x="274" y="58" width="88" height="20" rx="4" class="fill-amber-500"/><text x="318" y="72" text-anchor="middle" class="fill-white text-[9px] font-semibold">Impl (2m)</text>
+                                <rect x="365" y="58" width="42" height="20" rx="4" class="fill-emerald-500"/><text x="386" y="72" text-anchor="middle" class="fill-white text-[9px] font-semibold">Test(1m)</text>
+
+                                <text x="10" y="112" class="fill-cyan-600 dark:fill-cyan-400 text-[11px] font-bold">Inc 2 (v2.0)</text>
+                                <rect x="318" y="98" width="88" height="20" rx="4" class="fill-indigo-500"/><text x="362" y="112" text-anchor="middle" class="fill-white text-[9px] font-semibold">Análisis (2m)</text>
+                                <rect x="409" y="98" width="42" height="20" rx="4" class="fill-cyan-500"/><text x="430" y="112" text-anchor="middle" class="fill-white text-[9px] font-semibold">Dis (1m)</text>
+                                <rect x="454" y="98" width="88" height="20" rx="4" class="fill-amber-500"/><text x="498" y="112" text-anchor="middle" class="fill-white text-[9px] font-semibold">Impl (2m)</text>
+                                <rect x="545" y="98" width="88" height="20" rx="4" class="fill-emerald-500"/><text x="589" y="112" text-anchor="middle" class="fill-white text-[9px] font-semibold">Testing (2m)</text>
+
+                                <text x="10" y="150" class="fill-slate-600 dark:fill-slate-300 text-[10px] font-medium">Verificación: Análisis = 4m (≥2) | Diseño = 2m (≥2) | Implementación = 4m (≥2) | Testing = 3m (≥2) | Total = 12 meses</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bloque 3 -->
+                <div class="searchable-item rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">Bloque 3</span>
+                            <span class="font-semibold text-sm">Pregunta Múltiple Opción sobre Ciclos de Vida y Documentación</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-2.5 bg-white dark:bg-slate-900">
+                        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-800/80 border-l-4 border-slate-400">
+                            <strong>Consigna:</strong> "En relación a los ciclos de vida se puede decir que:<br>
+                            1. En los ciclos de vida ágiles se hace énfasis en reducir la documentación.<br>
+                            2. En los ciclos de vida incrementales y espirales, los entregables tienen las mismas características.<br>
+                            3. La existencia de una fecha de inicio y fin pre establecida determina el uso de un ciclo de vida cascada por sobre uno ágil.<br>
+                            4. Ninguna de las anteriores es correcta."
+                        </div>
+                        <p><span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-500 text-white">Opción Correcta:</span> <strong>4. Ninguna de las anteriores es correcta.</strong></p>
+                        <ol class="list-decimal pl-5 text-slate-600 dark:text-slate-300 space-y-1">
+                            <li><strong>FALSA:</strong> El Manifiesto Ágil postula <em>"software funcionando sobre documentación exhaustiva"</em>. La menor documentación es una consecuencia, no el objetivo principal.</li>
+                            <li><strong>FALSA:</strong> Incremental entrega un producto ejecutable funcional desde la primera iteración. Espiral es guiado por análisis de riesgos y sus entregables iniciales suelen ser prototipos conceptuales o evaluaciones de riesgo.</li>
+                            <li><strong>FALSA:</strong> Todos los proyectos tienen fechas límite. Lo que determina Cascada es la estabilidad e inmutabilidad de los requerimientos desde el inicio.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Bloque 4 -->
+                <div class="searchable-item rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-300">Bloque 4</span>
+                            <span class="font-semibold text-sm">Ciclo de Vida Inaplicable para el Sistema GTM (Cascada)</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-2.5 bg-white dark:bg-slate-900">
+                        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-800/80 border-l-4 border-rose-400">
+                            <strong>Consigna:</strong> "Se quiere realizar un sistema como STM (GTM)... Seleccione un ciclo de vida que no se puede aplicar a la realidad dada y justifique el por qué de ello."
+                        </div>
+                        <p><span class="px-2 py-0.5 text-xs font-bold rounded bg-rose-500 text-white">Inaplicable:</span> <strong>Modelo en Cascada (Lineal o Secuencial).</strong></p>
+                        <ol class="list-decimal pl-5 text-slate-600 dark:text-slate-300 space-y-1">
+                            <li><strong>Incertidumbre e incompletitud inicial:</strong> Cascada exige 100% de requerimientos maduros y congelados al inicio; recarga bancaria y comisiones no están definidas.</li>
+                            <li><strong>Indisponibilidad de interesados:</strong> Los bancos no están de Ene a May; el análisis unificado no podría cerrarse en los primeros 5 meses.</li>
+                            <li><strong>Colapso de plazos:</strong> Si se esperara a Junio para cerrar Análisis, los 6 meses restantes no alcanzan para cumplir secuencialmente Diseño (≥2m) + Impl (≥2m) + Testing (≥2m).</li>
+                            <li><strong>Ausencia de retroalimentación temprana:</strong> Esperar hasta el mes 12 para probar integración bancaria genera un riesgo inaceptable de fracaso.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Bloque 5 -->
+                <div class="searchable-item rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300">Bloque 5</span>
+                            <span class="font-semibold text-sm">Descripción de la Tarea "Tabulación de Información"</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-2.5 bg-white dark:bg-slate-900">
+                        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-800/80 border-l-4 border-indigo-400">
+                            <strong>Consigna:</strong> "Considere la tarea de nombre Tabulación de información y descríbala convenientemente."
+                        </div>
+                        <ul class="list-disc pl-5 text-slate-600 dark:text-slate-300 space-y-1">
+                            <li><strong>1. Definición y Ubicación:</strong> Tarea técnica para procesar, clasificar, estructurar y cuantificar datos primarios recolectados mediante encuestas/cuestionarios. Se ubica en la fase de <em>Análisis de Requerimientos</em> (después de "Recolección de Encuestas" y antes de "ERS").</li>
+                            <li><strong>2. Propósito:</strong> Convertir datos brutos en tablas de frecuencia, porcentajes y gráficos; identificar patrones/prioridades; eliminar ambigüedad y subjetividad.</li>
+                            <li><strong>3. Insumos (Inputs):</strong> Formularios/encuestas completados y criterios de codificación/categorías.</li>
+                            <li><strong>4. Actividades:</strong> Conteo de frecuencias, agrupación temática, depuración de respuestas nulas/inconsistentes, construcción de cuadros estadísticos.</li>
+                            <li><strong>5. Entregables (Outputs):</strong> Informe de Tabulación de Datos y Frecuencias + Lista priorizada de requerimientos candidatos.</li>
+                            <li><strong>6. Ficha Resumen:</strong> Predecesora: <em>Recolección de Encuestas</em> | Sucesora: <em>Redacción del ERS / Casos de Uso</em> | Responsable: <em>Analista de Requerimientos / Sistemas</em>.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Bloque 6 -->
+                <div class="searchable-item rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300">Bloque 6</span>
+                            <span class="font-semibold text-sm">Las 4 P de la Gestión de Proyectos</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-2.5 bg-white dark:bg-slate-900">
+                        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-800/80 border-l-4 border-indigo-400">
+                            <strong>Consigna:</strong> "Considere las 4 P. Explique qué pasaría si un líder de proyecto no sabe cómo trabajar con ellas ni conoce sus características."
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-2">
+                            <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800"><strong>1. Personal (Factor Humano):</strong> Elegirá paradigmas organizacionales inadecuados (ej. DD en proyecto masivo), aumentarán conflictos y deserción. <em>"El personal mata al proceso"</em>.</div>
+                            <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800"><strong>2. Producto (Scope / Ámbito):</strong> Se construirá la solución correcta para el problema equivocado. Imposible estimar costos/tiempos; surgirá <em>Scope Creep</em>.</div>
+                            <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800"><strong>3. Proceso (Ciclo de Vida):</strong> Seleccionará ciclos incompatibles (ej. Cascada rígido en alta volatilidad). Carecerá de puntos de control y entregables por fase.</div>
+                            <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800"><strong>4. Proyecto (Ejecución y Control):</strong> Caerá en gestión "modo bombero" (crisis constante), aceptará plazos irrealizables, sobrecostos y se romperá la comunicación.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bloque 7 -->
+                <div class="searchable-item rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300">Bloque 7</span>
+                            <span class="font-semibold text-sm">Análisis de Riesgo vs. Hecho (Requerimientos de Inventario)</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-2.5 bg-white dark:bg-slate-900">
+                        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-800/80 border-l-4 border-amber-400">
+                            <strong>Consigna:</strong> "Sea un proyecto que comienza en Enero y termina en Diciembre y el siguiente enunciado: 'Entre marzo y mayo surgirán nuevos requerimientos de producto asociada a una nueva forma de llevar el inventario en la empresa.' ¿Es el enunciado dado un riesgo? Si es afirmativo explique qué hace que sea un riesgo y proponga un plan de contingencias. Si es negativo explique por qué no es un riesgo."
+                        </div>
+                        <p><span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-500 text-white">Respuesta:</span> <strong>NO es un riesgo, se trata de un HECHO (o Certeza).</strong></p>
+                        <ul class="list-disc pl-5 text-slate-600 dark:text-slate-300 space-y-1">
+                            <li><strong>Por qué NO es riesgo:</strong> Todo riesgo exige incertidumbre (<code>P &lt; 100%</code>) e impacto negativo. El verbo en futuro indicativo <em>"surgirán"</em> establece certeza absoluta (<code>P = 100%</code>). No se elabora plan de contingencia; se contempla en la planificación desde el día 1 (ciclo evolutivo, ventana marzo-mayo).</li>
+                            <li><strong>Si la redacción hubiese sido probabilística</strong> (<em>"Existe la posibilidad de que surjan..."</em>): Sí sería un riesgo (volatilidad / Scope Creep) y el <strong>Plan de Contingencias</strong> incluiría: 1) Control de Cambios formal, 2) Re-priorización de alcance (Trade-off), 3) Reserva de tiempo y presupuesto (búfer).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Bloque 8 -->
+                <div class="searchable-item rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300">Bloque 8</span>
+                            <span class="font-semibold text-sm">Métrica de Dificultad de Clase de Diseño y Encapsulamiento</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-2.5 bg-white dark:bg-slate-900">
+                        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-800/80 border-l-4 border-indigo-400">
+                            <strong>Consigna:</strong> "La métrica de dificultad de diseño es sensible al encapsulamiento y el estilo del diseñador. Explique por qué la métrica está condicionada por el encapsulamiento. Aunque lo anterior es cierto, se dice que no afecta el resultado global, ¿por qué?"
+                        </div>
+                        <p><strong>1. ¿Por qué está condicionada?</strong> Cuenta la cantidad total de métodos de la clase (<code>+1</code> por método) sin discriminar complejidad interna: un accesor simple (<code>get/set</code>) suma igual que un algoritmo complejo. Un estilo con alto encapsulamiento infla artificialmente la cifra de la clase.</p>
+                        <p><strong>2. ¿Por qué NO afecta el resultado global?</strong> Por la <em>unicidad de criterio del arquitecto</em> (mantiene un criterio uniforme en todo el sistema) y por <em>compensación estadística</em> (al evaluar decenas/cientos de clases, la proporción entre métodos simples y complejos se distribuye homogéneamente).</p>
+                    </div>
+                </div>
+
+                <!-- Bloque 9 -->
+                <div class="searchable-item rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded bg-purple-100 text-purple-800 dark:bg-purple-900/60 dark:text-purple-300">Bloque 9</span>
+                            <span class="font-semibold text-sm">Interpretación y Análisis del Índice de Madurez del Software (IMS)</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-3 bg-white dark:bg-slate-900">
+                        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-800/80 border-l-4 border-purple-400">
+                            <strong>Consigna:</strong> "La gráfica en la fuente indice de madurez adjunta muestra la evolución del Índice de Madurez del Software. Explique cómo interpreta la gráfica y qué estaría indicando el cambio de la tendencia entre los meses 8 y 10. En caso de ser posible indique un aspecto que pudo dar lugar a dicho cambio."
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-purple-50 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-800 font-mono text-center text-purple-900 dark:text-purple-200">
+                            IMS = [ M<sub>T</sub> - (F<sub>a</sub> + F<sub>c</sub> + F<sub>d</sub>) ] / M<sub>T</sub>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 text-center">M<sub>T</sub>: total módulos | F<sub>a</sub>: agregados | F<sub>c</sub>: modificados | F<sub>d</sub>: eliminados. Conforme tiende a 1.0, el producto es más estable.</p>
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+                            <svg viewBox="0 0 500 160" class="w-full max-w-lg mx-auto h-auto">
+                                <line x1="45" y1="20" x2="45" y2="130" class="stroke-slate-400" stroke-width="1.5"/>
+                                <line x1="45" y1="130" x2="470" y2="130" class="stroke-slate-400" stroke-width="1.5"/>
+                                <text x="38" y="25" text-anchor="end" class="fill-slate-500 text-[10px]">1.0</text>
+                                <text x="38" y="47" text-anchor="end" class="fill-slate-500 text-[10px]">0.8</text>
+                                <text x="38" y="80" text-anchor="end" class="fill-slate-500 text-[10px]">0.5</text>
+                                <text x="38" y="133" text-anchor="end" class="fill-slate-500 text-[10px]">0.0</text>
+                                <rect x="255" y="20" width="60" height="110" class="fill-rose-500/10"/>
+                                <polyline points="45,130 255,44 315,77 450,38" fill="none" class="stroke-indigo-500" stroke-width="3" stroke-linejoin="round"/>
+                                <circle cx="45" cy="130" r="4" class="fill-indigo-600"/>
+                                <circle cx="255" cy="44" r="4" class="fill-indigo-600"/>
+                                <circle cx="315" cy="77" r="4" class="fill-rose-500"/>
+                                <circle cx="450" cy="38" r="4" class="fill-emerald-500"/>
+                                <text x="45" y="146" text-anchor="middle" class="fill-slate-500 text-[10px]">Mes 1</text>
+                                <text x="255" y="146" text-anchor="middle" class="fill-slate-500 text-[10px]">Mes 8 (0.80)</text>
+                                <text x="315" y="146" text-anchor="middle" class="fill-rose-500 font-bold text-[10px]">Mes 10 (0.50)</text>
+                                <text x="450" y="146" text-anchor="middle" class="fill-emerald-600 font-bold text-[10px]">Mes 14 (0.85)</text>
+                            </svg>
+                        </div>
+                        <p><strong>Cambio entre meses 8 y 10:</strong> Caída abrupta de 0.80 a 0.50, indicando alta inestabilidad e intervención en el código (aumento de F<sub>c</sub>, F<sub>a</sub> o F<sub>d</sub>). <strong>Causalidades posibles:</strong> 1) Nuevo incremento funcional / Scope Creep; 2) Reingeniería o Refactorización masiva; 3) Mantenimiento adaptativo por cambio tecnológico (BD/framework); 4) Depuración masiva de código heredado/obsoleto (F<sub>d</sub>).</p>
+                    </div>
+                </div>
+
+                <!-- Bloque 10 -->
+                <div class="searchable-item rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded bg-purple-100 text-purple-800 dark:bg-purple-900/60 dark:text-purple-300">Bloque 10</span>
+                            <span class="font-semibold text-sm">Cálculo Numérico de Dificultad de Clase de Implementación</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-3 bg-white dark:bg-slate-900">
+                        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-800/80 border-l-4 border-purple-400 space-y-2">
+                            <strong>Consigna:</strong> "Sea una clase con los siguientes métodos:
+                            <pre class="p-2 rounded bg-slate-900 text-slate-100 text-xs overflow-x-auto">int dato (int a) { a=a+2; return (a+5); }
+bool resultado (int a, bool b) { if (b) return (a&lt;2); for (int i=0; i&lt;10; i++) a=a+i; return (true); }
+int valor (int a, int b) { while (a&gt;30 and b&lt;10) { a=a+30; if (b==3) return (a+1); } return (b); }
+int itera (int a) { for (int i=0; i&lt;10; i++) for (int j=10; j&lt;20; j++) if (j&lt;i+3) return (a+i); return (0); }</pre>
+                            La dificultad de clase de implementación es?"
+                        </div>
+                        <p><strong>Fórmula:</strong> <code>Dificultad de Método = (Número de Condiciones Lógicas) + 1</code></p>
+                        <ul class="list-disc pl-5 text-slate-600 dark:text-slate-300 space-y-1">
+                            <li><strong>Método dato:</strong> 0 condiciones &rarr; <code>0 + 1 = 1</code>.</li>
+                            <li><strong>Método resultado:</strong> Condición 1: <code>if (b)</code>; Condición 2: <code>for (...; i &lt; 10; ...)</code>; (Opcional según criterio: <code>a &lt; 2</code> en return) &rarr; <code>2 + 1 = 3</code> (ó <code>3 + 1 = 4</code>).</li>
+                            <li><strong>Método valor:</strong> Condición 1: <code>a &gt; 30</code>; Condición 2: <code>b &lt; 10</code> (conectado por <code>and</code>); Condición 3: <code>if (b == 3)</code> &rarr; <code>3 + 1 = 4</code>.</li>
+                            <li><strong>Método itera:</strong> Condición 1: <code>for (i &lt; 10)</code>; Condición 2: <code>for (j &lt; 20)</code>; Condición 3: <code>if (j &lt; i + 3)</code> &rarr; <code>3 + 1 = 4</code>.</li>
+                        </ul>
+                        <p class="font-bold text-emerald-600 dark:text-emerald-400">Resultado Final: 1 + 3 + 4 + 4 = 12 (Variante incluyendo a &lt; 2: 1 + 4 + 4 + 4 = 13).</p>
+                    </div>
+                </div>
+
+                <!-- Bloque 11 -->
+                <div class="searchable-item rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300">Bloque 11</span>
+                            <span class="font-semibold text-sm">Responsabilidad del Líder en el Seguimiento del Equipo</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-2.5 bg-white dark:bg-slate-900">
+                        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-800/80 border-l-4 border-indigo-400">
+                            <strong>Consigna:</strong> "Un líder de proyecto afirma que no puede hacer un seguimiento de qué hace cada integrante del equipo de desarrollo, por no existir los documentos asociados. ¿Es correcto lo anterior? Si existen esos documentos indique cuáles son... Si no existen indique qué formas de trabajo debería aplicar."
+                        </div>
+                        <p><strong>Respuesta: No, no es correcto.</strong> El líder es el responsable de definir el marco de trabajo y controlar el avance.</p>
+                        <ul class="list-disc pl-5 text-slate-600 dark:text-slate-300 space-y-1">
+                            <li><strong>1. Enfoque Tradicional / Formal (Si existen documentos):</strong> WBS / EDT, Cronograma / Diagrama de Gantt, Plan de Proyecto y Lista de Hitos. <em>Características:</em> Asociación obligatoria a un entregable tangible, responsable único por tarea, granularidad acotada, hitos de control (milestones).</li>
+                            <li><strong>2. Enfoque Ágil (Si NO existen documentos formales):</strong> Reuniones diarias (Daily Stand-ups de 15 min), Tableros visuales (Kanban / Scrum Boards), Descomposición en Historias de Usuario e incrementos cortos (time-boxing), Software funcionando como medida de avance.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Bloque 12 -->
+                <div class="searchable-item rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded bg-purple-100 text-purple-800 dark:bg-purple-900/60 dark:text-purple-300">Bloque 12</span>
+                            <span class="font-semibold text-sm">Conteo de Puntos de Función (Entradas, Salidas y AIE)</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-2.5 bg-white dark:bg-slate-900">
+                        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-800/80 border-l-4 border-purple-400">
+                            <strong>Consigna:</strong> "Considerando las siguientes descripciones: 1. Modificar dirección, edad y cargo de funcionario. 2. Calcular el promedio de sueldo por cada cargo. 3. Base de datos relacional normalizada en BCNF. 4. Determinar la cantidad de empleados para un cargo. 5. Modelo arquitectónico cliente-servidor. 6. Importación de datos desde archivo .xls. 7. Borrar todos los empleados de un cargo. 8. Dar de alta un empleado. Indique la cantidad de Entradas (E), Salidas/Consultas (SC) y Archivos de Interfaz Externa (AIE)."
+                        </div>
+                        <ul class="list-disc pl-5 text-slate-600 dark:text-slate-300 space-y-1">
+                            <li>Ítem 1 (Modificar empleado): <strong>Entrada Externa (E 1)</strong></li>
+                            <li>Ítem 2 (Promedio sueldo por cargo): <strong>Salida Externa / Consulta (SC 1)</strong></li>
+                            <li class="text-rose-500">Ítem 3 (BD en BCNF): <strong>Requerimiento No Funcional (RNF) &rarr; Descartado</strong></li>
+                            <li>Ítem 4 (Cantidad empleados por cargo): <strong>Salida Externa / Consulta (SC 2)</strong></li>
+                            <li class="text-rose-500">Ítem 5 (Modelo Cliente-Servidor): <strong>Requerimiento No Funcional (RNF) &rarr; Descartado</strong></li>
+                            <li>Ítem 6 (Importar desde .xls): <strong>Archivo de Interfaz Externa (AIE 1)</strong></li>
+                            <li>Ítem 7 (Borrar empleados por cargo): <strong>Entrada Externa (E 2)</strong></li>
+                            <li>Ítem 8 (Alta de empleado): <strong>Entrada Externa (E 3)</strong></li>
+                        </ul>
+                        <p class="font-bold text-emerald-600 dark:text-emerald-400">Resultado Final: 3 E; 2 SC; 1 AIE (Opción 3).</p>
+                    </div>
+                </div>
+
+                <!-- Bloque 13 -->
+                <div class="searchable-item rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">Bloque 13</span>
+                            <span class="font-semibold text-sm">Paradigmas de Organización de Personal (DD vs. CC)</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-2.5 bg-white dark:bg-slate-900">
+                        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-800/80 border-l-4 border-slate-400">
+                            <strong>Consigna:</strong> "En relación a las formas de organizar personal (DD descentralizado democrático, CC centralizado controlled): 1. Si el ciclo de vida es cascada CC es mejor que DD. 2. Si el ciclo de vida es incremental DD es mejor que CC. 3. Las dos anteriores son correctas. 4. Ninguna de las anteriores es correcta."
+                        </div>
+                        <p><span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-500 text-white">Opción Correcta:</span> <strong>4. Ninguna de las anteriores es correcta.</strong></p>
+                        <p>No existe relación directa con el ciclo de vida. Se elige evaluando las <strong>7 variables de Pressman</strong>: 1) Dificultad del producto, 2) Tamaño del proyecto, 3) Permanencia/duración del equipo, 4) Modularidad del software, 5) Exigencia de fiabilidad/calidad, 6) Rigidez de la fecha de entrega, 7) Necesidad de comunicación.</p>
+                    </div>
+                </div>
+
+                <!-- Bloque 14 -->
+                <div class="searchable-item rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">Bloque 14</span>
+                            <span class="font-semibold text-sm">Ámbito y Alcance del Testing</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-2.5 bg-white dark:bg-slate-900">
+                        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-800/80 border-l-4 border-slate-400">
+                            <strong>Consigna:</strong> "En relación al testing se puede decir que: 1. Se deben testear los RF. 2. La primera con el agregado que también se deben testear los RNF asociados al hardware. 3. La anterior con el agregado que también se debe testear las decisiones de diseño (modelo arquitectónico, clases, etc.). 4. Ninguna de las anteriores es correcta."
+                        </div>
+                        <p><span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-500 text-white">Opción Correcta:</span> <strong>Opción 3.</strong> Premisa fundamental: <em>"Se testea todo lo que se pueda testear"</em> (RF + RNF + Decisiones de Diseño: cohesión, acoplamiento, clases, arquitectura).</p>
+                    </div>
+                </div>
+
+                <!-- Bloque 15 -->
+                <div class="searchable-item rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">Bloque 15</span>
+                            <span class="font-semibold text-sm">Estudio de Viabilidad vs. Diagrama de Gantt</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-2.5 bg-white dark:bg-slate-900">
+                        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-800/80 border-l-4 border-slate-400">
+                            <strong>Consigna:</strong> "En relación al estudio de viabilidad y el Gantt del proyecto: 1. Se recomienda comenzar a hacer el Gantt y la evaluación de viabilidad al mismo tiempo. 2. Primero debemos determinar la viabilidad para luego hacer el Gantt. 3. Primero debemos hacer el Gantt y luego el estudio de viabilidad. 4. Ninguna de las anteriores es correcta."
+                        </div>
+                        <p><span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-500 text-white">Opción Correcta:</span> <strong>2. Primero debemos determinar la viabilidad para luego hacer el Gantt.</strong> La viabilidad (técnica, económica, temporal y de recursos) actúa como filtro obligatorio de decisión.</p>
+                    </div>
+                </div>
+
+                <!-- Bloque 16 -->
+                <div class="searchable-item rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">Bloque 16</span>
+                            <span class="font-semibold text-sm">Dilema de la Calidad e Identificación del Negocio</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-2.5 bg-white dark:bg-slate-900">
+                        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-800/80 border-l-4 border-slate-400">
+                            <strong>Consigna:</strong> "En relación a la calidad y el dilema se puede afirmar que: 1. Elegir un ciclo de vida adecuado asegura que no se dé el dilema de la calidad. 2. Una pobre identificación del negocio aumenta la probabilidad que ocurra el dilema de la calidad. 3. Las dos anteriores son correctas. 4. Ninguna de las anteriores es correcta."
+                        </div>
+                        <p><span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-500 text-white">Opción Correcta:</span> <strong>2. Una pobre identificación del negocio aumenta la probabilidad que ocurra el dilema de la calidad.</strong> (La opción 1 es falsa por la palabra absoluta <em>"asegura"</em>).</p>
+                    </div>
+                </div>
+
+                <!-- Bloque 17 -->
+                <div class="searchable-item rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded bg-cyan-100 text-cyan-800 dark:bg-cyan-900/60 dark:text-cyan-300">Bloque 17</span>
+                            <span class="font-semibold text-sm">Ejercicio Práctico - Sistema de Producción Naviero</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-3 bg-white dark:bg-slate-900">
+                        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-800/80 border-l-4 border-cyan-500">
+                            <strong>Consigna:</strong> "Una empresa naviera solicita un software que permita gestionar el sistema de producción. El sistema comienza a desarrollarse durante 12 meses entre Enero y Diciembre. Las etapas de Análisis y Testing requieren 3 meses de desarrollo cada una, Diseño e Implementación 2. Los requerimientos asociados a la producción y comercialización surgen entre Enero y Marzo. Entre Mayo pueden aparecer requerimientos asociados a la comercialización, en Junio otros asociados al manejo de personal. El cliente no está disponible en Mayo y Setiembre, en Noviembre y Diciembre no se asegura que el cliente esté disponible presencialmente. El presupuesto total es de 1000 y se pagará en dos cuotas, la primera en Enero y la segunda en Julio. Identifique un ciclo de vida adecuado y describa brevemente sus elementos constitutivos."
+                        </div>
+                        <p><span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-500 text-white">1. Ciclo Elegido:</span> <strong>Modelo Incremental (en 2 Incrementos)</strong>. Justificado por requerimientos emergentes en Mayo/Junio, ausencia del cliente en Mayo/Setiembre (aprovechada para desarrollo interno) y cobro de 2ª cuota en Julio alineado con entrega v1.0.</p>
+                        <p><strong>2. Entregables:</strong> Inc 1 (Producción y Comercialización Inicial): ESRE Inc 1, Diseño Base, Ejecutable v1.0, Acta de Aceptación (Julio). Inc 2 (Comercialización Avanzada y Personal): Anexo ESRE, Diseño Extendido, Ejecutable v2.0, Aceptación Final.</p>
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 overflow-x-auto">
+                            <svg viewBox="0 0 650 155" class="w-full min-w-[500px] h-auto">
+                                <text x="10" y="20" class="fill-slate-500 dark:fill-slate-400 text-[11px] font-bold">3. CRONOGRAMA NAVIERO (12 MESES)</text>
+                                <g class="fill-slate-600 dark:fill-slate-300 text-[10px] font-semibold" text-anchor="middle">
+                                    <text x="115" y="40">Ene</text><text x="160" y="40">Feb</text><text x="205" y="40">Mar</text><text x="250" y="40">Abr</text>
+                                    <text x="295" y="40">May</text><text x="340" y="40">Jun</text><text x="385" y="40">Jul</text><text x="430" y="40">Ago</text>
+                                    <text x="475" y="40">Sep</text><text x="520" y="40">Oct</text><text x="565" y="40">Nov</text><text x="610" y="40">Dic</text>
+                                </g>
+                                <text x="10" y="72" class="fill-indigo-600 dark:fill-indigo-400 text-[11px] font-bold">Inc 1 (v1.0)</text>
+                                <rect x="95" y="58" width="132" height="20" rx="4" class="fill-indigo-500"/><text x="161" y="72" text-anchor="middle" class="fill-white text-[9px] font-semibold">Análisis (3m)</text>
+                                <rect x="230" y="58" width="42" height="20" rx="4" class="fill-cyan-500"/><text x="251" y="72" text-anchor="middle" class="fill-white text-[9px] font-semibold">Dis (1m)</text>
+                                <rect x="275" y="58" width="88" height="20" rx="4" class="fill-amber-500"/><text x="319" y="72" text-anchor="middle" class="fill-white text-[9px] font-semibold">Impl (2m)</text>
+                                <rect x="366" y="58" width="42" height="20" rx="4" class="fill-emerald-500"/><text x="387" y="72" text-anchor="middle" class="fill-white text-[9px] font-semibold">Test(1m)</text>
+
+                                <text x="10" y="112" class="fill-cyan-600 dark:fill-cyan-400 text-[11px] font-bold">Inc 2 (v2.0)</text>
+                                <rect x="318" y="98" width="44" height="20" rx="4" class="fill-indigo-500"/><text x="340" y="112" text-anchor="middle" class="fill-white text-[9px] font-semibold">An(1m)</text>
+                                <rect x="365" y="98" width="66" height="20" rx="4" class="fill-cyan-500"/><text x="398" y="112" text-anchor="middle" class="fill-white text-[9px] font-semibold">Dis (1.5m)</text>
+                                <rect x="434" y="98" width="66" height="20" rx="4" class="fill-amber-500"/><text x="467" y="112" text-anchor="middle" class="fill-white text-[9px] font-semibold">Impl (1.5m)</text>
+                                <rect x="503" y="98" width="130" height="20" rx="4" class="fill-emerald-500"/><text x="568" y="112" text-anchor="middle" class="fill-white text-[9px] font-semibold">Testing (2m) - Remoto</text>
+
+                                <text x="10" y="145" class="fill-slate-600 dark:fill-slate-300 text-[10px]">Acumulados: Análisis = 4m (≥3) | Diseño = 2.5m (≥2) | Impl = 3.5m (≥2) | Testing = 3m (≥3) | Total = 12m</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MÓDULO 4: PRÁCTICOS ADICIONALES, RMMM Y TESTING DE CAJA NEGRA         -->
+        <!-- ===================================================================== -->
+        <section class="module-card rounded-2xl bg-white dark:bg-slate-900 border border-cyan-200 dark:border-cyan-900/60 shadow-sm overflow-hidden">
+            <button class="accordion-header w-full px-5 py-4 flex items-center justify-between text-left bg-gradient-to-r from-cyan-50 to-sky-50/50 dark:from-cyan-950/40 dark:to-slate-900 hover:from-cyan-100/70 transition">
+                <div class="flex items-center gap-3">
+                    <span class="p-2 rounded-xl bg-cyan-600 text-white shadow-sm">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </span>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Módulo 4</span>
+                        <h2 class="text-lg font-bold text-slate-900 dark:text-white">Prácticos Adicionales, Plan RMMM y Testing de Caja Negra</h2>
+                    </div>
+                </div>
+                <svg class="chevron-icon w-5 h-5 text-cyan-600 dark:text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+
+            <div class="accordion-content hidden p-5 space-y-3 border-t border-cyan-100 dark:border-cyan-900/40">
+
+                <!-- Práctico 4 - Ej 4 -->
+                <div class="searchable-item rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded bg-cyan-100 text-cyan-800 dark:bg-cyan-900/60 dark:text-cyan-300">Práctico 4 - Ej. 4</span>
+                            <span class="font-semibold text-sm">Caso Supermercado y DGI</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-3 bg-white dark:bg-slate-900">
+                        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-800/80 border-l-4 border-cyan-500">
+                            <strong>Consigna:</strong> "Un sistema de facturación, stock y compras online para un supermercado se desarrolla entre enero y diciembre (12 meses). Entre marzo y julio, la DGI actualizará el registro de facturación electrónica. Los funcionarios no gerenciales tienen licencias en enero, mayo y octubre. El cliente/representantes no están disponibles presencialmente en febrero, abril, julio y octubre. Cada una de las 4 etapas básicas requiere mínimo 2 meses y máximo 4 meses. Si se solapan etapas en un mes, se pondera ½ mes a cada una."
+                        </div>
+                        <p><strong>1. Ciclo Elegido:</strong> Modelo Incremental (o Cascada con Solapamiento / Sashimi de 2 Incrementos).</p>
+                        <p><strong>2. Restricciones:</strong> DGI (Mar-Jul) impide cerrar facturación electrónica antes de Julio; Enero solo pre-análisis con gerencia; Feb/Abr/Jul/Oct para tareas técnicas internas.</p>
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 overflow-x-auto">
+                            <svg viewBox="0 0 650 110" class="w-full min-w-[500px] h-auto">
+                                <text x="10" y="20" class="fill-slate-500 dark:fill-slate-400 text-[10px] font-bold">PONDERACIÓN: Análisis=3.5m (≥2) | Diseño=2m (≥2) | Impl=3m (≥2) | Testing=2.5m (≥2)</text>
+                                <rect x="10" y="35" width="140" height="22" rx="4" class="fill-indigo-500"/><text x="80" y="50" text-anchor="middle" class="fill-white text-[9px] font-semibold">Ene-Mar: An Inc1 (2.5m)</text>
+                                <rect x="155" y="35" width="75" height="22" rx="4" class="fill-cyan-500"/><text x="192" y="50" text-anchor="middle" class="fill-white text-[9px] font-semibold">Abr: Dis (1m)</text>
+                                <rect x="235" y="35" width="110" height="22" rx="4" class="fill-amber-500"/><text x="290" y="50" text-anchor="middle" class="fill-white text-[9px] font-semibold">May-Jun: Impl (2m)</text>
+                                <rect x="350" y="35" width="110" height="22" rx="4" class="fill-emerald-500"/><text x="405" y="50" text-anchor="middle" class="fill-white text-[9px] font-semibold">Jul-Ago: Test1+An2</text>
+                                <rect x="465" y="35" width="85" height="22" rx="4" class="fill-amber-600"/><text x="507" y="50" text-anchor="middle" class="fill-white text-[9px] font-semibold">Sep-Oct: D/I 2</text>
+                                <rect x="555" y="35" width="85" height="22" rx="4" class="fill-emerald-600"/><text x="597" y="50" text-anchor="middle" class="fill-white text-[9px] font-semibold">Nov-Dic: Test</text>
+                                <text x="10" y="85" class="fill-rose-500 text-[10px] font-semibold">Restricción DGI (Mar-Jul): Impide cerrar facturación electrónica antes de Julio.</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Práctico 4 - Ej 5 -->
+                <div class="searchable-item rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded bg-cyan-100 text-cyan-800 dark:bg-cyan-900/60 dark:text-cyan-300">Práctico 4 - Ej. 5</span>
+                            <span class="font-semibold text-sm">Caso Mutualista y Sistema Legacy COBOL/DOS</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-2.5 bg-white dark:bg-slate-900">
+                        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-800/80 border-l-4 border-cyan-500">
+                            <strong>Consigna:</strong> "Sistema para mutualista (Ene - Dic, 12 meses) que interactúa con un sistema legacy de los años 80 programado en COBOL bajo DOS. Cada etapa dura mínimo 3 meses (ponderando en caso de solapamiento). El cliente NO está disponible en febrero, de abril a julio y en octubre. Los funcionarios NO colaboran entre marzo y junio por conflictos gremiales. El cliente pretende tener un avance NO funcional al menos una vez antes de octubre."
+                        </div>
+                        <p><strong>1. Ciclo Elegido:</strong> <strong>Modelo en Cascada con Prototipos (o Prototipado Temprano)</strong>.</p>
+                        <p><strong>2. Justificación del Avance No Funcional:</strong> Un prototipo de interfaz / maqueta navegable en Windows 10 satisface la exigencia del cliente antes de octubre sin requerir integración con COBOL/DOS.</p>
+                        <p><strong>3. Distribución Temporal:</strong> Ene-Mar (3m Análisis), Mar-May solapado (Prototipado y Diseño, maqueta mostrada en May/Jun), Jun-Ago (3m Diseño e Implementación conectores), Set-Dic (3.5m Testing e Integración).</p>
+                    </div>
+                </div>
+
+                <!-- Práctico 5 - Ej 3 -->
+                <div class="searchable-item rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded bg-purple-100 text-purple-800 dark:bg-purple-900/60 dark:text-purple-300">Práctico 5 - Ej. 3</span>
+                            <span class="font-semibold text-sm">Evaluación de Métricas: TDA Pila vs. TDA Lista Dinámica</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-2.5 bg-white dark:bg-slate-900">
+                        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-800/80 border-l-4 border-purple-400">
+                            <strong>Consigna:</strong> "Considere los Tipos de Datos Abstractos (TDA) Pila y Lista con estructuras dinámicas y las operaciones: Crear, Eliminar, Buscar y Eliminar elementos. ¿Qué TDA es más difícil de implementar según la métrica de Dificultad de Implementación? ¿Qué TDA es más difícil de diseñar según la métrica de Dificultad de Diseño?"
+                        </div>
+                        <ul class="list-disc pl-5 text-slate-600 dark:text-slate-300 space-y-1">
+                            <li><strong>Dificultad de Implementación (condiciones + 1):</strong> Más difícil la <strong>LISTA DINÁMICA</strong>. En Pila, Push y Pop ocurren en el tope (0 o 1 condición). En Lista Dinámica, Buscar y Eliminar en posiciones arbitrarias exigen bucles (<code>while/for</code>) y múltiples <code>if</code> (punteros nulos, inicio, medio, fin).</li>
+                            <li><strong>Dificultad de Diseño (+1 por método público):</strong> <strong>AMBOS TIENEN LA MISMA DIFICULTAD DE DISEÑO</strong> si definen el mismo número de operaciones públicas, ya que la métrica no distingue complejidad algorítmica interna.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Plan RMMM -->
+                <div class="searchable-item rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300">Gestión de Riesgos</span>
+                            <span class="font-semibold text-sm">Estructura según Pressman (Plan RMMM)</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-2 bg-white dark:bg-slate-900">
+                        <p><strong>Plan RMMM</strong> (<em>Risk Mitigation, Monitoring, and Management Plan</em>):</p>
+                        <ul class="list-disc pl-5 text-slate-600 dark:text-slate-300 space-y-1">
+                            <li><strong>1. Mitigación (Evitación):</strong> Acciones preventivas antes de que el riesgo se materialice para reducir su probabilidad (ej. capacitar al equipo en una tecnología nueva).</li>
+                            <li><strong>2. Monitoreo (Seguimiento):</strong> Evaluación continua de indicadores durante el desarrollo (ej. tasa de horas extra o demora en respuestas del cliente).</li>
+                            <li><strong>3. Gestión / Contingencia (Reactivo):</strong> Acciones ejecutadas después de que el riesgo se materializó para minimizar el impacto negativo.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Testing Caja Negra Naviera -->
+                <div class="searchable-item rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <button class="accordion-header w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">Testing</span>
+                            <span class="font-semibold text-sm">Testing de Caja Negra en la Empresa Naviera</span>
+                        </div>
+                        <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden p-4 text-sm space-y-2.5 bg-white dark:bg-slate-900">
+                        <div class="p-3 rounded-lg bg-slate-100 dark:bg-slate-800/80 border-l-4 border-emerald-500">
+                            <strong>Consigna:</strong> "(Caso Empresa Naviera de 12 meses, presupuesto 1000 en 2 cuotas Ene y Jul, cliente ausente May/Set y remoto Nov-Dic)... Explique cómo podría realizarse testing de caja negra para la realidad dada. Si no es posible realizar testing de caja negra explique por qué."
+                        </div>
+                        <p><span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-500 text-white">Respuesta:</span> <strong>Sí es totalmente posible</strong> (examina funcionalidad externa según ERS y Casos de Uso sin inspeccionar el código fuente).</p>
+                        <ul class="list-disc pl-5 text-slate-600 dark:text-slate-300 space-y-1">
+                            <li><strong>1. Incremento 1 (Julio - Producción y Comercialización Inicial):</strong> Probar cargas, mantenimiento de buques, alertas de stock, ventas de pasajes/fletes. Técnicas: <em>Partición de equivalencia y valores límite</em> (peso = 0, peso máximo de bodega). Como el cliente SÍ está en Julio, se ejecutan <strong>Pruebas de Aceptación (Alfa)</strong> presenciales.</li>
+                            <li><strong>2. Incremento 2 (Nov-Dic - Personal y Comercialización Avanzada):</strong> Alta de capitanes/marineros, liquidación de horas, descuentos de temporada y <em>pruebas de regresión funcional</em>. Sin presencialidad asegurada se resuelve con: <strong>Pruebas de Aceptación Remotas (Beta)</strong> con guiones de prueba o <strong>Grupo de Prueba Independiente (GPI)</strong> simulando usuarios.</li>
+                            <li><strong>3. Pruebas de Excepciones (Error Forzado):</strong> Entradas inválidas (marinero con habilitación vencida, texto en montos) verificando que muestre mensaje de error claro sin colapsar.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- LÓGICA JAVASCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const htmlEl = document.documentElement;
+            const themeBtns = [document.getElementById('themeToggleMobile'), document.getElementById('themeToggleDesktop')];
+            
+            if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                htmlEl.classList.add('dark');
+            }
+
+            themeBtns.forEach(btn => {
+                if (!btn) return;
+                btn.addEventListener('click', () => {
+                    htmlEl.classList.toggle('dark');
+                    localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+                });
+            });
+
+            document.querySelectorAll('.accordion-header').forEach(header => {
+                header.addEventListener('click', () => {
+                    const parent = header.parentElement;
+                    const content = header.nextElementSibling;
+                    if (parent.classList.contains('accordion-open')) {
+                        parent.classList.remove('accordion-open');
+                        content.classList.add('hidden');
+                    } else {
+                        parent.classList.add('accordion-open');
+                        content.classList.remove('hidden');
+                    }
+                });
+            });
+
+            document.getElementById('expandAllBtn').addEventListener('click', () => {
+                document.querySelectorAll('.accordion-header').forEach(h => {
+                    h.parentElement.classList.add('accordion-open');
+                    h.nextElementSibling.classList.remove('hidden');
+                });
+            });
+
+            document.getElementById('collapseAllBtn').addEventListener('click', () => {
+                document.querySelectorAll('.accordion-header').forEach(h => {
+                    h.parentElement.classList.remove('accordion-open');
+                    h.nextElementSibling.classList.add('hidden');
+                });
+            });
+
+            const searchInput = document.getElementById('searchInput');
+            const clearSearch = document.getElementById('clearSearch');
+            const noResultsMsg = document.getElementById('noResultsMsg');
+            const moduleCards = document.querySelectorAll('.module-card');
+
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.trim().toLowerCase();
+                clearSearch.classList.toggle('hidden', query === '');
+                let totalVisibleModules = 0;
+
+                moduleCards.forEach(module => {
+                    const items = module.querySelectorAll('.searchable-item');
+                    let moduleHasMatch = false;
+
+                    items.forEach(item => {
+                        const text = item.textContent.toLowerCase();
+                        if (query === '' || text.includes(query)) {
+                            item.classList.remove('hidden');
+                            moduleHasMatch = true;
+                            if (query !== '' && item.querySelector('.accordion-content')) {
+                                item.classList.add('accordion-open');
+                                item.querySelector('.accordion-content').classList.remove('hidden');
+                            }
+                        } else {
+                            item.classList.add('hidden');
+                        }
+                    });
+
+                    if (moduleHasMatch) {
+                        module.classList.remove('hidden');
+                        totalVisibleModules++;
+                        if (query !== '') {
+                            module.classList.add('accordion-open');
+                            module.querySelector('.accordion-content').classList.remove('hidden');
+                        }
+                    } else {
+                        module.classList.add('hidden');
+                    }
+                });
+
+                noResultsMsg.classList.toggle('hidden', totalVisibleModules > 0);
+            });
+
+            clearSearch.addEventListener('click', () => {
+                searchInput.value = '';
+                searchInput.dispatchEvent(new Event('input'));
+                searchInput.focus();
+            });
+        });
+    </script>
+</body>
+</html>
